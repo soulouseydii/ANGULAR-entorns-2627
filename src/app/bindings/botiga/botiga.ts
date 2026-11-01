@@ -13,6 +13,7 @@ export class Botiga {
   productes : ProducteLab[] = PRODUCTES_LAB; 
   modeCompacte = true;
   carret: number [] = [];
+  afegitAlCarret = false;
 
     teEstoc(p: ProducteLab): boolean{
     return p.estoc > 0;
@@ -39,14 +40,33 @@ export class Botiga {
   }
 
 
-  afegir(p: ProducteLab): void {
+  /* afegir(p: ProducteLab): void {
     if (this.teEstoc(p)) {
       this.carret.push(p.id);
     }
+  } */
+
+
+  /* Crea el mètode afegir(): void que posa afegitAlCarret = true */
+
+  afegir(): void {
+    this.afegitAlCarret = true;
   }
 
-  /*creea un mètode per mostrar el que hi ha al carret */
+
+
+
+
+
+
+
+
+
+
+
+
 
 
   
+  /*creea un mètode per mostrar el que hi ha al carret */
 }
