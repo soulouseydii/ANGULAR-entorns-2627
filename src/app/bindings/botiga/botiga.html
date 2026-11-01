@@ -6,7 +6,7 @@
         <h1> [class.nom] = "unica condició" + [class.nom] = "expressió"</h1>
 
         @for (p of productes; track p.id){
-               <article class="fitxa">
+               <article class="fitxa" [class.esgotat] = "p.estoc === 0" [class.destacat]="producteDestacat(p)">
             <h2> {{p.nom}}</h2>
             <p class="preu"> {{p.preu}}</p>
             <button class="btn-compra" [disabled] >Afegir al carret</button>
@@ -41,29 +41,24 @@
             </article>
         }
 
-
-
-    <!-- 3. Usa [disabled]="afegitAlCarret || !teEstoc" al botó -->
     </div>
 
+    <!-- Usa [disabled]="afegitAlCarret || !teEstoc" al botó 
+    Afegeix (click)="afegir()" al botó (avançament de S08: de moment, copieu la línia).
+    Usa [class.confirmat]="afegitAlCarret" a l'<article>, al costat del [class] que ja hi ha. -->
+    
      <div class="graella">
         <h1> Repte Bindings </h1>
         @for (p of productes; track p.id){
-            <article [class]=" classesFitxa(p) ">
+            <article [class]=" classesFitxa(p) " [class.confirmat]="afegitAlCarret">
                 <h2> {{ p.nom }}</h2>
-                <p class="preu"
-                    [style.color]="p.preu>500 ? '#C00000' : 'blue'"> {{p.preu}} €</p>
-                <button class="btn-compra" [disabled] =" afegitAlCarret(p) || !teEstoc(p) "> Afegir al carret </button>
+                <p class="preu" [style.color]="p.preu>500 ? '#C00000' : 'blue'"> {{p.preu}} €</p>
+                <button class="btn-compra" [disabled] =" afegitAlCarret || !teEstoc(p) " 
+                (click)="afegir(p)"> Afegir al carret </button>
             </article>
         }
-
 
     </div>
 
     
-
-
-
-
-
 </section>
