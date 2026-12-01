@@ -42,7 +42,7 @@ export const PRODUCTES_LAB: ProducteLab [] = [
         preu: 800,
         estoc: 90,
         categoria: 'Televisiones',
-        imatgeUrl: 'https://picsum.photos/seed/picsum/200/300'
+        imatgeUrl: 'https://picsum.photos/id/1084/536/354?grayscale'
 
     }
 
@@ -52,7 +52,7 @@ export const PRODUCTES_LAB: ProducteLab [] = [
         preu: 60,
         estoc: 299,
         categoria: 'Electronica Cocina',
-        imatgeUrl: 'https://picsum.photos/seed/picsum/200/300'
+        imatgeUrl: 'https://picsum.photos/536/354'
 
     }
 
@@ -61,5 +61,3 @@ export const PRODUCTES_LAB: ProducteLab [] = [
 
 
 ]
-
-

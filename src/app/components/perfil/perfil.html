@@ -5,3 +5,10 @@
     <p> Edat: 28 anys</p>
     <p> Profe d'entorn client Ilerna</p>
 </div>
+
+<div>
+    @for (user of usersArray; track user.id) {
+        <h3>{{user.name}}</h3>
+        <p>{{user.email}}</p>
+    }
+</div>

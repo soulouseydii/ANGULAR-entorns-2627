@@ -11,7 +11,7 @@ export class Botiga {
 
   title= 'Botiga de bindings';
   productes : ProducteLab[] = PRODUCTES_LAB; 
-  modeCompacte = true;
+  modeCompacte = false;
   carret: number [] = [];
   afegitAlCarret = false;   // Afegeix afegitAlCarret = false a FitxaProducteComponent.
 
@@ -32,7 +32,7 @@ export class Botiga {
   }
 
    imatgeSegura (p: ProducteLab) : string {
-    return p.imatgeUrl || 'https://placehols.co/300x180?text=Sense+imatge';
+    return p.imatgeUrl || 'https://placehold.co/300x180?text=Sense+imatge';
   }
 
   urlFitxa(p: ProducteLab): string {
@@ -40,7 +40,7 @@ export class Botiga {
   }
 
 
-  /* Crea el mètode afegir(): void que posa afegitAlCarret = true */
+  /* Crea el mètode afegir(): void que posa afegitAlCarret = true 
 
   afegir(p: ProducteLab): void {
     if (this.teEstoc(p)) {
@@ -48,6 +48,23 @@ export class Botiga {
       this.afegitAlCarret = true;
 
     }
-  } 
+  } */
+
+    afegir(p: ProducteLab): void {
+      if (this.teEstoc(p) && !this.alCarret(p)) {
+        this.carret.push(p.id);
+      }}
+
+  alCarret(p: ProducteLab): boolean {
+    return this.carret.includes(p.id);
+  }
+
+  treure(p: ProducteLab): void {
+    this.carret = this.carret.filter(id => id !== p.id);
+  }
+
+  get totalCarret(): number {
+    return this.carret.length;
+  }
 
 }
